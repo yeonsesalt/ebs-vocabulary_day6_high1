@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고1 EBS 하루6개 1등급영어독해 - 연세SALT학원</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        /* 헤더 로고 */
+        .header-logo {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+            font-weight: 500;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .title {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        .title h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .title .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 30px;
+            border-radius: 10px;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+        }
+        
+        /* 네비게이션 메뉴 */
+        .nav-menu {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            scroll-margin-top: 100px;
+        }
+        
+        .nav-title {
+            text-align: center;
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .week-selector {
+            margin-bottom: 30px;
+        }
+        
+        .week-box {
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(78, 205, 196, 0.3);
+        }
+        
+        .week-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(78, 205, 196, 0.4);
+        }
+        
+        .week-title {
+            color: white;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .day-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        
+        .day-btn {
+            background: white;
+            color: #4ecdc4;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .day-btn:hover {
+            background: #4ecdc4;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* 주차 섹션 */
+        .week-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .week-header {
+            font-size: 1.8em;
+            color: #4ecdc4;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #4ecdc4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .back-to-menu {
+            font-size: 0.6em;
+            color: #4ecdc4;
+            text-decoration: none;
+            padding: 5px 15px;
+            border: 2px solid #4ecdc4;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        .back-to-menu:hover {
+            background: #4ecdc4;
+            color: white;
+        }
+        
+        .day-group {
+            margin-bottom: 30px;
+            scroll-margin-top: 100px;
+        }
+        
+        .day-title {
+            font-size: 1.3em;
+            color: #555;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #4ecdc4;
+        }
+        
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .word-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .word-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .word-card.playing {
+            animation: pulse 0.5s;
+            background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .english {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .korean {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        .speaker-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.2em;
+        }
+        
+        /* 플로팅 버튼 */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 999;
+        }
+        
+        .float-btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .float-btn:hover {
+            transform: scale(1.1);
+            background: #44a08d;
+        }
+        
+        .menu-btn {
+            background: #667eea;
+        }
+        
+        .menu-btn:hover {
+            background: #5568d3;
+        }
+        
+        /* 푸터 */
+        .footer {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+            border-radius: 15px;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+        }
+        
+        .footer-text {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 15px;
+        }
+        
+        .copyright {
+            color: #999;
+            font-size: 0.8em;
+            margin-top: 15px;
+        }
+        
+        /* 모바일 반응형 */
+        @media (max-width: 768px) {
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .day-buttons {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 8px;
+            }
+            
+            .day-btn {
+                padding: 10px 5px;
+                font-size: 0.9em;
+            }
+            
+            .word-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .float-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2em;
+            }
+            
+            .week-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .title h1 {
+                font-size: 1.5em;
+            }
+            
+            .title .subtitle {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 헤더 로고 -->
+    <div class="header-logo">
+        <img src="https://www.genspark.ai/api/files/s/sUbQrlX5" alt="연세SALT학원" style="max-width: 200px; height: auto;" onerror="this.outerHTML='<div style=\'font-size: 24px; font-weight: bold; color: #4ecdc4;\'>연세SALT학원</div>'">
+        <div class="header-subtitle">연세SALT학원 공식 학습 자료</div>
+    </div>
+
+    <div class="container">
+        <div class="title">
+            <h1>📚 고1 EBS 하루6개 1등급영어독해</h1>
+            <div class="subtitle">온라인 단어장 (Vocabulary List)</div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">375</div>
+                <div>총 단어</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div>주차</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">75</div>
+                <div>주당 단어</div>
+            </div>
+        </div>
+        
+        <!-- 네비게이션 메뉴 -->
+        <div id="nav-menu" class="nav-menu">
+            <div class="nav-title">📖 주차 & Day 선택</div>
+
+            <div class="week-selector">
+                <div class="week-box">
+                    <div class="week-title">Week 1</div>
+                    <div class="day-buttons">
+
+                        <button class="day-btn" onclick="scrollToDay('Week_1_Day_1')">1</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_1_Day_2')">2</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_1_Day_3')">3</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_1_Day_4')">4</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_1_Day_5')">5</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-selector">
+                <div class="week-box">
+                    <div class="week-title">Week 2</div>
+                    <div class="day-buttons">
+
+                        <button class="day-btn" onclick="scrollToDay('Week_2_Day_6')">6</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_2_Day_7')">7</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_2_Day_8')">8</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_2_Day_9')">9</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_2_Day_10')">10</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-selector">
+                <div class="week-box">
+                    <div class="week-title">Week 3</div>
+                    <div class="day-buttons">
+
+                        <button class="day-btn" onclick="scrollToDay('Week_3_Day_11')">11</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_3_Day_12')">12</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_3_Day_13')">13</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_3_Day_14')">14</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_3_Day_15')">15</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-selector">
+                <div class="week-box">
+                    <div class="week-title">Week 4</div>
+                    <div class="day-buttons">
+
+                        <button class="day-btn" onclick="scrollToDay('Week_4_Day_16')">16</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_4_Day_17')">17</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_4_Day_18')">18</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_4_Day_19')">19</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_4_Day_20')">20</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="week-selector">
+                <div class="week-box">
+                    <div class="week-title">Week 5</div>
+                    <div class="day-buttons">
+
+                        <button class="day-btn" onclick="scrollToDay('Week_5_Day_21')">21</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_5_Day_22')">22</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_5_Day_23')">23</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_5_Day_24')">24</button>
+
+                        <button class="day-btn" onclick="scrollToDay('Week_5_Day_25')">25</button>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <!-- 단어 섹션 -->
+
+        <div class="week-section" id="Week_1">
+            <div class="week-header">
+                <span>Week 1</span>
+                <a href="#nav-menu" class="back-to-menu">⬆️ 메뉴로</a>
+            </div>
+
+            <div class="day-group" id="Week_1_Day_1">
+                <div class="day-title">Day 1</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('internal', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">internal</div>
+                        <div class="korean">내적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('inspection', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">inspection</div>
+                        <div class="korean">점검</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('evidence', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">evidence</div>
+                        <div class="korean">증거</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('remarkable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">remarkable</div>
+                        <div class="korean">놀라운</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('perform', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">perform</div>
+                        <div class="korean">수행하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('bias', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">bias</div>
+                        <div class="korean">편향</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('mature', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">mature</div>
+                        <div class="korean">성숙하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('pioneer', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">pioneer</div>
+                        <div class="korean">선구자</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('converse', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">converse</div>
+                        <div class="korean">대화하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reproduce', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reproduce</div>
+                        <div class="korean">번식하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('variable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">variable</div>
+                        <div class="korean">변수</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('particular', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">particular</div>
+                        <div class="korean">특정한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('approximately', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">approximately</div>
+                        <div class="korean">대략</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('achieve', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">achieve</div>
+                        <div class="korean">성취하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('facilitate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">facilitate</div>
+                        <div class="korean">촉진하다</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_1_Day_2">
+                <div class="day-title">Day 2</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('temptation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">temptation</div>
+                        <div class="korean">유혹</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('fictional', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">fictional</div>
+                        <div class="korean">허구적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('precise', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">precise</div>
+                        <div class="korean">정확한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('beneficial', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">beneficial</div>
+                        <div class="korean">유익한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('incidental', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">incidental</div>
+                        <div class="korean">부차적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('accuracy', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">accuracy</div>
+                        <div class="korean">정확성</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('partial', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">partial</div>
+                        <div class="korean">부분적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('architect', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">architect</div>
+                        <div class="korean">건축가</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('supportive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">supportive</div>
+                        <div class="korean">지지가 되는, 지원하는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('capture', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">capture</div>
+                        <div class="korean">포착하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('orient', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">orient</div>
+                        <div class="korean">배치하다, 향하게 하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('disturb', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">disturb</div>
+                        <div class="korean">동요하게 하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('misfortune', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">misfortune</div>
+                        <div class="korean">불행</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('comfort', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">comfort</div>
+                        <div class="korean">안락, 편안함</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('caution', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">caution</div>
+                        <div class="korean">신중, 조심</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_1_Day_3">
+                <div class="day-title">Day 3</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('reconstruct', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reconstruct</div>
+                        <div class="korean">재구성하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('isolated', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">isolated</div>
+                        <div class="korean">분리된, 고립된</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('stable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">stable</div>
+                        <div class="korean">안정적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('trait', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">trait</div>
+                        <div class="korean">특성</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('motivation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">motivation</div>
+                        <div class="korean">동기</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('manifestation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">manifestation</div>
+                        <div class="korean">발현</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('abstract', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">abstract</div>
+                        <div class="korean">추상적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('merit', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">merit</div>
+                        <div class="korean">이점, 우수함</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('encounter', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">encounter</div>
+                        <div class="korean">마주치다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('obvious', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">obvious</div>
+                        <div class="korean">명백한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('maximize', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">maximize</div>
+                        <div class="korean">최대화하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('evaluate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">evaluate</div>
+                        <div class="korean">평가하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('marginal', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">marginal</div>
+                        <div class="korean">주변적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('compel', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">compel</div>
+                        <div class="korean">~하도록 만들다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('probable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">probable</div>
+                        <div class="korean">개연성 있는, 가능한, 있음직한</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_1_Day_4">
+                <div class="day-title">Day 4</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('unfamiliarity', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">unfamiliarity</div>
+                        <div class="korean">익숙하지 않음</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('hierarchical', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">hierarchical</div>
+                        <div class="korean">계층적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('vertical', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">vertical</div>
+                        <div class="korean">수직적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('compose', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">compose</div>
+                        <div class="korean">작곡하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('abundance', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">abundance</div>
+                        <div class="korean">다량, 풍부</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('expansion', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">expansion</div>
+                        <div class="korean">확산</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('instrument', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">instrument</div>
+                        <div class="korean">도구</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('consequence', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">consequence</div>
+                        <div class="korean">결과</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('specialised', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">specialised</div>
+                        <div class="korean">전문화된</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('ordinary', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">ordinary</div>
+                        <div class="korean">평범한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('corresponding', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">corresponding</div>
+                        <div class="korean">그에 해당하는, 상응하는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('initiate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">initiate</div>
+                        <div class="korean">시작하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('symbolize', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">symbolize</div>
+                        <div class="korean">상징하다, ~을 나타내다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('prejudiced', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">prejudiced</div>
+                        <div class="korean">편파적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('contradiction', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">contradiction</div>
+                        <div class="korean">모순</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_1_Day_5">
+                <div class="day-title">Day 5</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('fertilizer', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">fertilizer</div>
+                        <div class="korean">비료</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('migrate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">migrate</div>
+                        <div class="korean">이동하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('prematurely', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">prematurely</div>
+                        <div class="korean">조기에</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('agricultural', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">agricultural</div>
+                        <div class="korean">농업의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('entirely', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">entirely</div>
+                        <div class="korean">전적으로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('resolve', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">resolve</div>
+                        <div class="korean">결심하다, 해결하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('independent', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">independent</div>
+                        <div class="korean">독립적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('breeding', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">breeding</div>
+                        <div class="korean">번식</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('norm', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">norm</div>
+                        <div class="korean">규범</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('elaborate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">elaborate</div>
+                        <div class="korean">구체화하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('commodity', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">commodity</div>
+                        <div class="korean">물건, 상품</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('stimulate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">stimulate</div>
+                        <div class="korean">자극하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('collective', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">collective</div>
+                        <div class="korean">집단적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reward', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reward</div>
+                        <div class="korean">보상</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('derive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">derive</div>
+                        <div class="korean">얻다, 끌어내다</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="week-section" id="Week_2">
+            <div class="week-header">
+                <span>Week 2</span>
+                <a href="#nav-menu" class="back-to-menu">⬆️ 메뉴로</a>
+            </div>
+
+            <div class="day-group" id="Week_2_Day_6">
+                <div class="day-title">Day 6</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('seemingly', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">seemingly</div>
+                        <div class="korean">겉으로 보기에</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('perception', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">perception</div>
+                        <div class="korean">인식</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('discourage', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">discourage</div>
+                        <div class="korean">못하도록 하다, 단념시키다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('suit', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">suit</div>
+                        <div class="korean">~에 맞다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('remark', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">remark</div>
+                        <div class="korean">언급하다, 말하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('opposite', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">opposite</div>
+                        <div class="korean">극, 정반대</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('categorize', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">categorize</div>
+                        <div class="korean">범주화하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('feature', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">feature</div>
+                        <div class="korean">특성</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('criticism', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">criticism</div>
+                        <div class="korean">비판</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('detect', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">detect</div>
+                        <div class="korean">탐지[감지]하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('confusion', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">confusion</div>
+                        <div class="korean">동요, 혼란</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('translatable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">translatable</div>
+                        <div class="korean">번역할 수 있는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('respectable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">respectable</div>
+                        <div class="korean">존경할 만한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('adjust', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">adjust</div>
+                        <div class="korean">조정하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('considerable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">considerable</div>
+                        <div class="korean">상당한</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_2_Day_7">
+                <div class="day-title">Day 7</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('commonsense', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">commonsense</div>
+                        <div class="korean">상식적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('grain', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">grain</div>
+                        <div class="korean">곡물</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('regulation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">regulation</div>
+                        <div class="korean">규정</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('absolutely', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">absolutely</div>
+                        <div class="korean">전혀, 절대로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('replace', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">replace</div>
+                        <div class="korean">대체하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('suspicion', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">suspicion</div>
+                        <div class="korean">의심</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('rate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">rate</div>
+                        <div class="korean">평가하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('spectacularly', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">spectacularly</div>
+                        <div class="korean">굉장히, 극적으로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('persist', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">persist</div>
+                        <div class="korean">지속되다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('knowledgeable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">knowledgeable</div>
+                        <div class="korean">잘 알고 있는, 지식이 있는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('transplantation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">transplantation</div>
+                        <div class="korean">장기 이식</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('mutual', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">mutual</div>
+                        <div class="korean">상호의, 서로의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('uniform', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">uniform</div>
+                        <div class="korean">획일적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('specify', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">specify</div>
+                        <div class="korean">명시하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('confine', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">confine</div>
+                        <div class="korean">국한하다</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_2_Day_8">
+                <div class="day-title">Day 8</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('restate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">restate</div>
+                        <div class="korean">재진술하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('integrate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">integrate</div>
+                        <div class="korean">통합하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('accountant', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">accountant</div>
+                        <div class="korean">회계사</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('competence', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">competence</div>
+                        <div class="korean">능력</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('blur', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">blur</div>
+                        <div class="korean">흐려지다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('emission', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">emission</div>
+                        <div class="korean">배출</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('brilliant', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">brilliant</div>
+                        <div class="korean">훌륭한, 빛나는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('portable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">portable</div>
+                        <div class="korean">휴대용의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('sector', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">sector</div>
+                        <div class="korean">부문</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('define', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">define</div>
+                        <div class="korean">정의하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('respective', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">respective</div>
+                        <div class="korean">각각의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('pastureland', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">pastureland</div>
+                        <div class="korean">목초지</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('gadget', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">gadget</div>
+                        <div class="korean">기기, 장치</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('surgery', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">surgery</div>
+                        <div class="korean">수술</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('load', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">load</div>
+                        <div class="korean">적재량, 짐</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_2_Day_9">
+                <div class="day-title">Day 9</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('repetitive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">repetitive</div>
+                        <div class="korean">반복적인, 되풀이되는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('emerge', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">emerge</div>
+                        <div class="korean">나타나다, 나오다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('regularly', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">regularly</div>
+                        <div class="korean">자주, 규칙적으로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('profession', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">profession</div>
+                        <div class="korean">직업</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('merchant', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">merchant</div>
+                        <div class="korean">상인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('label', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">label</div>
+                        <div class="korean">(라벨을 붙여) 분류하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('credibility', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">credibility</div>
+                        <div class="korean">신뢰, 진실성</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('sensory', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">sensory</div>
+                        <div class="korean">감각[지각]의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('nutrient', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">nutrient</div>
+                        <div class="korean">영양소</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('admire', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">admire</div>
+                        <div class="korean">존경하다, 칭찬하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('trace', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">trace</div>
+                        <div class="korean">찾아내다, 추적하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('yeast', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">yeast</div>
+                        <div class="korean">효모</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('expertise', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">expertise</div>
+                        <div class="korean">전문지식</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('connection', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">connection</div>
+                        <div class="korean">연결</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('boost', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">boost</div>
+                        <div class="korean">촉진하다</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_2_Day_10">
+                <div class="day-title">Day 10</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('improve', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">improve</div>
+                        <div class="korean">개선되다, 향상하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('physical', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">physical</div>
+                        <div class="korean">물리적인, 신체적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('assumption', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">assumption</div>
+                        <div class="korean">가정</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('transport', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">transport</div>
+                        <div class="korean">운송</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('wander', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">wander</div>
+                        <div class="korean">돌아다니다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('contain', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">contain</div>
+                        <div class="korean">포함하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('principle', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">principle</div>
+                        <div class="korean">원리, 원칙</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('task', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">task</div>
+                        <div class="korean">일, 과제</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('industrial', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">industrial</div>
+                        <div class="korean">산업의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('evolve', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">evolve</div>
+                        <div class="korean">진화하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('efficiently', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">efficiently</div>
+                        <div class="korean">효율적으로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reasonable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reasonable</div>
+                        <div class="korean">합리적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('existence', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">existence</div>
+                        <div class="korean">실재, 실존</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('interact', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">interact</div>
+                        <div class="korean">상호 작용을 하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('complex', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">complex</div>
+                        <div class="korean">복잡한</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="week-section" id="Week_3">
+            <div class="week-header">
+                <span>Week 3</span>
+                <a href="#nav-menu" class="back-to-menu">⬆️ 메뉴로</a>
+            </div>
+
+            <div class="day-group" id="Week_3_Day_11">
+                <div class="day-title">Day 11</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('accomplish', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">accomplish</div>
+                        <div class="korean">성취하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('species', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">species</div>
+                        <div class="korean">종</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('appreciate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">appreciate</div>
+                        <div class="korean">인식하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('imply', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">imply</div>
+                        <div class="korean">넌지시 드러내다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('adapt', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">adapt</div>
+                        <div class="korean">적용시키다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('navigate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">navigate</div>
+                        <div class="korean">항해하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('inevitably', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">inevitably</div>
+                        <div class="korean">반드시, 필연적으로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('vary', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">vary</div>
+                        <div class="korean">다르다, 다양하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('preserve', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">preserve</div>
+                        <div class="korean">보존하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('diversified', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">diversified</div>
+                        <div class="korean">다양화된, 여러 가지의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('transfer', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">transfer</div>
+                        <div class="korean">전달하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('specific', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">specific</div>
+                        <div class="korean">특유한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('consume', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">consume</div>
+                        <div class="korean">소비하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('contribute', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">contribute</div>
+                        <div class="korean">기여하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('implication', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">implication</div>
+                        <div class="korean">영향, 함축</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_3_Day_12">
+                <div class="day-title">Day 12</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('predator', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">predator</div>
+                        <div class="korean">포식자</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('demand', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">demand</div>
+                        <div class="korean">요구</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('indication', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">indication</div>
+                        <div class="korean">지표, 표시</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('prevail', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">prevail</div>
+                        <div class="korean">이기다, 우세하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('exotic', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">exotic</div>
+                        <div class="korean">외국산의, 이국적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('resistant', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">resistant</div>
+                        <div class="korean">저항하는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('promote', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">promote</div>
+                        <div class="korean">촉진시키다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('argue', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">argue</div>
+                        <div class="korean">주장하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('combine', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">combine</div>
+                        <div class="korean">결합하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('minimise', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">minimise</div>
+                        <div class="korean">최소화하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reliable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reliable</div>
+                        <div class="korean">신뢰할 수 있는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('temporary', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">temporary</div>
+                        <div class="korean">일시적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('instruct', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">instruct</div>
+                        <div class="korean">지시하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('associate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">associate</div>
+                        <div class="korean">연관 짓다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('intelligence', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">intelligence</div>
+                        <div class="korean">지성</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_3_Day_13">
+                <div class="day-title">Day 13</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('manipulate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">manipulate</div>
+                        <div class="korean">조작하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('prediction', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">prediction</div>
+                        <div class="korean">예측</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('imaginative', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">imaginative</div>
+                        <div class="korean">상상력이 풍부한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('inferior', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">inferior</div>
+                        <div class="korean">열등한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('affect', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">affect</div>
+                        <div class="korean">영향을 미치다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('construct', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">construct</div>
+                        <div class="korean">구성하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('genetic', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">genetic</div>
+                        <div class="korean">유전적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('remote', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">remote</div>
+                        <div class="korean">멀리 떨어진</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('resource', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">resource</div>
+                        <div class="korean">자원</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('nurture', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">nurture</div>
+                        <div class="korean">양육</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('prove', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">prove</div>
+                        <div class="korean">증명하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('expectation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">expectation</div>
+                        <div class="korean">기대</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('assessment', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">assessment</div>
+                        <div class="korean">평가</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('represent', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">represent</div>
+                        <div class="korean">구현하다, 대표하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('deceiving', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">deceiving</div>
+                        <div class="korean">현혹시키는, 속이는</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_3_Day_14">
+                <div class="day-title">Day 14</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('generalization', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">generalization</div>
+                        <div class="korean">일반화</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('factor', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">factor</div>
+                        <div class="korean">요소</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('deliberately', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">deliberately</div>
+                        <div class="korean">의도적으로, 일부러</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('engaging', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">engaging</div>
+                        <div class="korean">마음을 끄는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('civilization', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">civilization</div>
+                        <div class="korean">문명</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('unfavorable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">unfavorable</div>
+                        <div class="korean">호의적이지 않은</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('provide', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">provide</div>
+                        <div class="korean">제공하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('inspire', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">inspire</div>
+                        <div class="korean">영감을 주다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('frustration', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">frustration</div>
+                        <div class="korean">좌절</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('perceive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">perceive</div>
+                        <div class="korean">인식하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('commerce', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">commerce</div>
+                        <div class="korean">무역, 상업</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reside', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reside</div>
+                        <div class="korean">존재하다, 있다, 살다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('competitive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">competitive</div>
+                        <div class="korean">경쟁력 있는, 경쟁적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('rejection', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">rejection</div>
+                        <div class="korean">거절</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('miserable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">miserable</div>
+                        <div class="korean">비참한</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_3_Day_15">
+                <div class="day-title">Day 15</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('excessive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">excessive</div>
+                        <div class="korean">과다한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('imitate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">imitate</div>
+                        <div class="korean">모방하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('kinetic', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">kinetic</div>
+                        <div class="korean">운동의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('generate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">generate</div>
+                        <div class="korean">생산하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('molecule', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">molecule</div>
+                        <div class="korean">분자</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('conserve', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">conserve</div>
+                        <div class="korean">보존하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('interval', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">interval</div>
+                        <div class="korean">간격</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('claim', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">claim</div>
+                        <div class="korean">주장</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('extinction', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">extinction</div>
+                        <div class="korean">멸종</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('neural', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">neural</div>
+                        <div class="korean">신경의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('proportion', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">proportion</div>
+                        <div class="korean">비율</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('occur', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">occur</div>
+                        <div class="korean">발생하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('organism', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">organism</div>
+                        <div class="korean">생물</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('approach', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">approach</div>
+                        <div class="korean">접근하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('supplement', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">supplement</div>
+                        <div class="korean">보충하다</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="week-section" id="Week_4">
+            <div class="week-header">
+                <span>Week 4</span>
+                <a href="#nav-menu" class="back-to-menu">⬆️ 메뉴로</a>
+            </div>
+
+            <div class="day-group" id="Week_4_Day_16">
+                <div class="day-title">Day 16</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('relative', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">relative</div>
+                        <div class="korean">상대적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('conclusively', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">conclusively</div>
+                        <div class="korean">결정적으로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('approve', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">approve</div>
+                        <div class="korean">승낙하다, 허가하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('remove', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">remove</div>
+                        <div class="korean">제거하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('stick', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">stick</div>
+                        <div class="korean">계속 남다, 머무르다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('disagreement', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">disagreement</div>
+                        <div class="korean">불일치</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('eliminate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">eliminate</div>
+                        <div class="korean">제거하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('resident', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">resident</div>
+                        <div class="korean">주민</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reveal', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reveal</div>
+                        <div class="korean">나타내다, 드러내다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('advantage', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">advantage</div>
+                        <div class="korean">이익, 우위</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('commitment', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">commitment</div>
+                        <div class="korean">약속, 전념, 헌신</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('dismiss', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">dismiss</div>
+                        <div class="korean">해고하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('individual', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">individual</div>
+                        <div class="korean">개개의, 각각의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('willingness', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">willingness</div>
+                        <div class="korean">기꺼이 하기</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('recession', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">recession</div>
+                        <div class="korean">경기 후퇴</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_4_Day_17">
+                <div class="day-title">Day 17</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('interpret', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">interpret</div>
+                        <div class="korean">해석하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('negotiate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">negotiate</div>
+                        <div class="korean">협상하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('disastrous', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">disastrous</div>
+                        <div class="korean">피해가 막심한, 비참한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('arrange', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">arrange</div>
+                        <div class="korean">배열하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('innovation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">innovation</div>
+                        <div class="korean">혁신</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('socializing', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">socializing</div>
+                        <div class="korean">사람 사귀기, 교제하기</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('phenomenon', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">phenomenon</div>
+                        <div class="korean">현상</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('availability', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">availability</div>
+                        <div class="korean">이용 가능성</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('inanimate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">inanimate</div>
+                        <div class="korean">무생물의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('maintain', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">maintain</div>
+                        <div class="korean">유지하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('confront', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">confront</div>
+                        <div class="korean">맞닥뜨리다, 맞서다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('suffer', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">suffer</div>
+                        <div class="korean">상처받다, 괴로워하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('consideration', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">consideration</div>
+                        <div class="korean">고려</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('essential', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">essential</div>
+                        <div class="korean">필수적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('progression', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">progression</div>
+                        <div class="korean">진행, 전진</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_4_Day_18">
+                <div class="day-title">Day 18</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('process', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">process</div>
+                        <div class="korean">처리하다; 과정</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('distinguish', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">distinguish</div>
+                        <div class="korean">구분하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('notable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">notable</div>
+                        <div class="korean">눈에 띄는, 주목할 만한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('aspect', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">aspect</div>
+                        <div class="korean">측면</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('incapable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">incapable</div>
+                        <div class="korean">할 수 없는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('decline', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">decline</div>
+                        <div class="korean">떨어지다, 감소하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('distress', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">distress</div>
+                        <div class="korean">괴로움</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('opportunity', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">opportunity</div>
+                        <div class="korean">기회</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('empathy', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">empathy</div>
+                        <div class="korean">공감, 감정 이입</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('ensure', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">ensure</div>
+                        <div class="korean">보장하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('overestimate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">overestimate</div>
+                        <div class="korean">과대평가하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('fundamental', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">fundamental</div>
+                        <div class="korean">기본적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('withhold', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">withhold</div>
+                        <div class="korean">주지 않다, 보류하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('convince', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">convince</div>
+                        <div class="korean">납득시키다, 확신하게 하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('artificial', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">artificial</div>
+                        <div class="korean">인공의</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_4_Day_19">
+                <div class="day-title">Day 19</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('differential', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">differential</div>
+                        <div class="korean">차등적인, 차별적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('beg', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">beg</div>
+                        <div class="korean">부탁하다, 간청하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('principal', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">principal</div>
+                        <div class="korean">중요한, 주된 교장</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('distribution', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">distribution</div>
+                        <div class="korean">유통, 분배</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('sustain', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">sustain</div>
+                        <div class="korean">지속하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('external', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">external</div>
+                        <div class="korean">외부적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('intuitive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">intuitive</div>
+                        <div class="korean">직관적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('establish', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">establish</div>
+                        <div class="korean">설정하다, 확립하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('innate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">innate</div>
+                        <div class="korean">선천적인, 타고난</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('transportation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">transportation</div>
+                        <div class="korean">교통수단</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('thrive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">thrive</div>
+                        <div class="korean">번성하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('evolutionary', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">evolutionary</div>
+                        <div class="korean">진화론적인, 점진적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('destination', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">destination</div>
+                        <div class="korean">목적지</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('purpose', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">purpose</div>
+                        <div class="korean">목적, 용도</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('domestication', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">domestication</div>
+                        <div class="korean">사육</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_4_Day_20">
+                <div class="day-title">Day 20</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('engage', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">engage</div>
+                        <div class="korean">참여하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('exposed', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">exposed</div>
+                        <div class="korean">노출된</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('coded', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">coded</div>
+                        <div class="korean">암호로 된</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('infancy', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">infancy</div>
+                        <div class="korean">유아기</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('pregnancy', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">pregnancy</div>
+                        <div class="korean">임신 기간</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('captivity', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">captivity</div>
+                        <div class="korean">포획</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('behavior', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">behavior</div>
+                        <div class="korean">행동</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('condition', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">condition</div>
+                        <div class="korean">조건화하다, 길들이다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('conflict', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">conflict</div>
+                        <div class="korean">갈등; 상반[모순]되다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('anniversary', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">anniversary</div>
+                        <div class="korean">기념일</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('surface', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">surface</div>
+                        <div class="korean">표면</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('possessor', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">possessor</div>
+                        <div class="korean">소유자</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('peak', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">peak</div>
+                        <div class="korean">최고조에 달하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reversed', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reversed</div>
+                        <div class="korean">거꾸로 된, 반대의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('identify', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">identify</div>
+                        <div class="korean">식별하다</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="week-section" id="Week_5">
+            <div class="week-header">
+                <span>Week 5</span>
+                <a href="#nav-menu" class="back-to-menu">⬆️ 메뉴로</a>
+            </div>
+
+            <div class="day-group" id="Week_5_Day_21">
+                <div class="day-title">Day 21</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('successive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">successive</div>
+                        <div class="korean">잇따른, 연속적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('extraordinary', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">extraordinary</div>
+                        <div class="korean">특별한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('rarely', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">rarely</div>
+                        <div class="korean">좀처럼 ~하지 않는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('humid', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">humid</div>
+                        <div class="korean">습한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('insecure', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">insecure</div>
+                        <div class="korean">불안정한, 자신이 없는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('hypothesis', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">hypothesis</div>
+                        <div class="korean">가설, 가정</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('material', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">material</div>
+                        <div class="korean">자료</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('exploit', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">exploit</div>
+                        <div class="korean">이용하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('positive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">positive</div>
+                        <div class="korean">긍정적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('highlight', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">highlight</div>
+                        <div class="korean">형광펜으로 표시하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('constant', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">constant</div>
+                        <div class="korean">지속적인, 변함없는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('conform', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">conform</div>
+                        <div class="korean">따르다, 순응하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('equivalent', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">equivalent</div>
+                        <div class="korean">같은, 동등한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('urge', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">urge</div>
+                        <div class="korean">충동</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('modify', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">modify</div>
+                        <div class="korean">수정하다</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_5_Day_22">
+                <div class="day-title">Day 22</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('temper', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">temper</div>
+                        <div class="korean">화, 기질</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('spiritual', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">spiritual</div>
+                        <div class="korean">영적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('cooperation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">cooperation</div>
+                        <div class="korean">협동</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('attentive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">attentive</div>
+                        <div class="korean">주의 깊은</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('variety', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">variety</div>
+                        <div class="korean">다양성</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('means', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">means</div>
+                        <div class="korean">수단</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reconcile', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reconcile</div>
+                        <div class="korean">화해하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('metaphor', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">metaphor</div>
+                        <div class="korean">은유</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('processed', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">processed</div>
+                        <div class="korean">가공한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('conscious', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">conscious</div>
+                        <div class="korean">알고 있는, 의식하는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('measure', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">measure</div>
+                        <div class="korean">측정하다, 재다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('ingredient', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">ingredient</div>
+                        <div class="korean">재료, 성분</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('awaken', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">awaken</div>
+                        <div class="korean">일깨우다, 깨우다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('reflect', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">reflect</div>
+                        <div class="korean">반영하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('inform', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">inform</div>
+                        <div class="korean">알리다</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_5_Day_23">
+                <div class="day-title">Day 23</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('polish', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">polish</div>
+                        <div class="korean">다듬다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('profound', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">profound</div>
+                        <div class="korean">심오한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('trigger', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">trigger</div>
+                        <div class="korean">유발하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('critically', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">critically</div>
+                        <div class="korean">비판적으로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('perspective', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">perspective</div>
+                        <div class="korean">관점</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('relevant', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">relevant</div>
+                        <div class="korean">관련된, 적절한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('obligation', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">obligation</div>
+                        <div class="korean">의무</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('significant', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">significant</div>
+                        <div class="korean">상당한, 중요한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('subtle', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">subtle</div>
+                        <div class="korean">미묘한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('privilege', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">privilege</div>
+                        <div class="korean">특권</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('subjective', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">subjective</div>
+                        <div class="korean">주관적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('adequately', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">adequately</div>
+                        <div class="korean">적절하게</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('vulnerable', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">vulnerable</div>
+                        <div class="korean">비난받기 쉬운</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('minority', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">minority</div>
+                        <div class="korean">소수, 소수의 무리</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('complement', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">complement</div>
+                        <div class="korean">보완하다</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_5_Day_24">
+                <div class="day-title">Day 24</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('equate', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">equate</div>
+                        <div class="korean">동일시하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('vital', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">vital</div>
+                        <div class="korean">중요한, 생명의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('assign', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">assign</div>
+                        <div class="korean">임무를 주다, 할당하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('proceed', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">proceed</div>
+                        <div class="korean">계속하다, 나아가다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('optimist', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">optimist</div>
+                        <div class="korean">낙관주의자</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('observe', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">observe</div>
+                        <div class="korean">관찰하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('domain', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">domain</div>
+                        <div class="korean">분야</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('transform', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">transform</div>
+                        <div class="korean">변화시키다, 변하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('tendency', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">tendency</div>
+                        <div class="korean">경향</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('dwell', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">dwell</div>
+                        <div class="korean">곰곰이 생각하다, 살다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('mean', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">mean</div>
+                        <div class="korean">평균의</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('struggle', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">struggle</div>
+                        <div class="korean">힘든 일, 투쟁</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('continually', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">continually</div>
+                        <div class="korean">끊임없이</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('randomly', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">randomly</div>
+                        <div class="korean">무작위로</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('enhance', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">enhance</div>
+                        <div class="korean">향상하다</div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="day-group" id="Week_5_Day_25">
+                <div class="day-title">Day 25</div>
+                <div class="word-grid">
+
+                    <div class="word-card" onclick="speakWord('acquire', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">acquire</div>
+                        <div class="korean">습득하다, 얻다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('decisive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">decisive</div>
+                        <div class="korean">결정적인, 단호한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('cautious', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">cautious</div>
+                        <div class="korean">신중한, 조심하는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('recognize', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">recognize</div>
+                        <div class="korean">인식하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('advance', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">advance</div>
+                        <div class="korean">나아가다, 진보하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('conduct', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">conduct</div>
+                        <div class="korean">실시하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('complicated', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">complicated</div>
+                        <div class="korean">복잡한</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('motive', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">motive</div>
+                        <div class="korean">이유, 동기, 주제</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('misleading', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">misleading</div>
+                        <div class="korean">오해의 소지가 있는</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('analyze', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">analyze</div>
+                        <div class="korean">분석하다</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('release', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">release</div>
+                        <div class="korean">분비</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('objective', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">objective</div>
+                        <div class="korean">객관적인</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('inquiry', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">inquiry</div>
+                        <div class="korean">조사</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('chemical', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">chemical</div>
+                        <div class="korean">화학 물질</div>
+                    </div>
+
+                    <div class="word-card" onclick="speakWord('typical', this)">
+                        <span class="speaker-icon">🔊</span>
+                        <div class="english">typical</div>
+                        <div class="korean">전형적인</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 푸터 -->
+        <div class="footer">
+            <img src="https://www.genspark.ai/api/files/s/sUbQrlX5" alt="연세SALT학원" style="max-width: 200px; height: auto;" onerror="this.outerHTML='<div style=\'font-size: 24px; font-weight: bold; color: #4ecdc4;\'>연세SALT학원</div>'">
+            <div class="footer-text">
+                <strong>연세SALT학원</strong>과 함께하는 영어 실력 향상<br>
+                고1 EBS 하루6개 1등급영어독해로 체계적인 학습!
+            </div>
+            <div class="copyright">
+                © 2026 Yonsei SALT Institute. All rights reserved.
+            </div>
+        </div>
+    </div>
+    
+    <!-- 플로팅 버튼 -->
+    <div class="floating-buttons">
+        <button class="float-btn menu-btn" onclick="scrollToMenu()" title="메뉴로">📋</button>
+        <button class="float-btn" onclick="scrollToTop()" title="맨 위로">⬆️</button>
+    </div>
+    
+    <script>
+        // 발음 기능
+        function speakWord(word, element) {
+            element.classList.add('playing');
+            
+            const utterance = new SpeechSynthesisUtterance(word);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.8;
+            
+            utterance.onend = function() {
+                element.classList.remove('playing');
+            };
+            
+            speechSynthesis.speak(utterance);
+        }
+        
+        // Day로 스크롤 (개선: 헤더 높이 고려하여 정확한 위치로 이동)
+        function scrollToDay(dayId) {
+            const element = document.getElementById(dayId);
+            if (element) {
+                const headerHeight = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerHeight - 20;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        // 메뉴로 스크롤
+        function scrollToMenu() {
+            const menu = document.getElementById('nav-menu');
+            const headerHeight = 80;
+            const elementPosition = menu.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerHeight - 20;
+            
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+        
+        // 맨 위로 스크롤
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
